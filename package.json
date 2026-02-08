@@ -1,0 +1,81 @@
+{
+  "name": "ai-powered-development-ide",
+  "version": "1.0.0",
+  "description": "An intelligent IDE extension with AI-assisted coding, real-time error detection, and collaborative development",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:desktop\" \"npm run dev:server\"",
+    "dev:desktop": "electron .",
+    "dev:server": "fastapi dev backend/main.py",
+    "build": "npm run build:desktop && npm run build:server",
+    "build:desktop": "npm run build:renderer && electron-builder",
+    "build:renderer": "vite build",
+    "build:server": "pip install -r backend/requirements.txt && python -m PyInstaller backend/main.py --onefile",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "vitest",
+    "test:integration": "playwright test",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx}\""
+  },
+  "keywords": [
+    "ai",
+    "ide", 
+    "development",
+    "code-editor",
+    "electron",
+    "collaboration",
+    "typescript",
+    "openai"
+  ],
+  "author": "CodeMaster-Pro",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.2.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.0.0",
+    "eslint": "^8.0.0",
+    "playwright": "^1.40.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.6.0",
+    "@monaco-editor/loader": "^1.4.0",
+    "axios": "^1.6.0",
+    "openai": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "socket.io-client": "^4.7.0",
+    "ws": "^8.14.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "build": {
+    "appId": "com.aicode.ide",
+    "productName": "AI-IDE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "backend/dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
